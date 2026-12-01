@@ -21,6 +21,34 @@ Expansão para Imersão: Serve como uma ponte de baixo custo para experiências 
 
 Desde o controle de câmeras em conferências remotas até a navegação em jogos baseados em web, o potencial do WGI se estende a qualquer aplicação que se beneficie de uma interface espacial. Ele transforma o navegador de uma janela estática em um ambiente responsivo ao movimento humano.
 
+## Instalação a partir do código-fonte
+
+Execute os comandos na raiz do repositório. Recomenda-se Python 3.10 ou 3.11 e um ambiente virtual para evitar conflitos entre dependências.
+
+```bash
+python -m venv .venv
+```
+
+Ative o ambiente virtual:
+
+- Windows (PowerShell): `.\.venv\Scripts\Activate.ps1`
+- Linux/macOS: `source .venv/bin/activate`
+
+Instale as dependências e inicie o servidor:
+
+```bash
+python -m pip install -r requirements.txt
+python back-end/wgi.py
+```
+
+### Diagnóstico inicial
+
+- Se houver erro de importação, confirme que o ambiente virtual está ativo e que a instalação das dependências terminou sem erros.
+- Se a câmera não abrir, confira as permissões do sistema e feche outros aplicativos que estejam usando a webcam.
+- Se o rastreamento funcionar, mas o cursor não se mover, confira as permissões de acessibilidade no macOS ou as limitações do Wayland no Linux, descritas abaixo.
+- Para isolar problemas da extensão, execute `python back-end/wgi.py --start --mode eyes --show` em uma sessão gráfica local.
+- Para interromper o rastreamento, use o comando de parada da extensão ou encerre o servidor pelo terminal. Mantenha uma forma alternativa de controle disponível durante os testes.
+
 ## Como usar
 
 1. Abra o servidor WGI (o app compilado em `wgi-servidor/`, ou `python back-end/wgi.py` a partir do código-fonte).
