@@ -293,6 +293,12 @@ class CursorPump:
 
     def stop(self):
         self._stop.set()
+        # Wait for the cursor worker to finish before releasing the controller.
+        # A stop from the worker itself must not attempt to join itself.
+        import threading
+        if threading.current_thread() is not self.thread:
+            self.thread.join(timeout=2.0)
+        return not self.thread.is_alive()
 
     def _run(self):
         # Windows wakes sleeping threads on a ~15.6 ms timer by default, which
@@ -324,6 +330,8 @@ class CursorPump:
                 continue      # cursor held (tap): leave it exactly where it is
             w, h = self.get_screen_size()
             px = (int(round(clamp01(pos[0]) * (w - 1))), int(round(clamp01(pos[1]) * (h - 1))))
+            if self._stop.is_set():
+                break
             if px != self._last_px:
                 self._last_px = px
                 try:
